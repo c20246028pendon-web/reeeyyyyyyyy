@@ -1,24 +1,158 @@
-/* Light Mode (when .dark is toggled off) */
-:root {
-  --bg-page: #f5f5f7;
-  --bg-card: #ffffff;
-  --text-primary: #0a0a0a;
-  --text-muted: #525252;
-  --border-color: rgba(0, 0, 0, 0.12);
+
+/* ==========================================
+   1. TAILWIND CSS
+========================================== */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ==========================================
+   2. GLOBAL STYLES
+========================================== */
+
+* {
+    box-sizing: border-box;
 }
 
-/* Dark Mode (active by default) */
-html.dark {
-  --bg-page: #000000;
-  --bg-card: #0d0d0d;
-  --text-primary: #ffffff;
-  --text-muted: #a3a3a3;
-  --border-color: rgba(255, 255, 255, 0.12);
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
-  margin: 0;
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  transition: background-color 0.25s ease, color 0.25s ease;
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #111111;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+    background: #000000;
+    color: #ffffff;
+}
+
+
+/* ==========================================
+   3. SCROLL PROGRESS BAR
+========================================== */
+
+#progressBar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ffcc00;
+    transform: scaleX(0);
+    transform-origin: left center;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   4. SCROLL INDICATOR
+========================================== */
+
+.scroll-indicator {
+    position: fixed;
+    right: 20px;
+    bottom: 15px;
+    z-index: 9999;
+
+    display: flex;
+    gap: 8px;
+    align-items: center;
+
+    padding: 12px 18px;
+    border: 1px solid #444;
+    border-radius: 30px;
+
+    background: rgba(15, 15, 15, 0.9);
+    color: #ffffff;
+
+    font-size: 12px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+
+#scrollProgress,
+#scrollDirection {
+    color: #ffcc00;
+}
+
+
+/* ==========================================
+   5. SCROLL REVEAL
+========================================== */
+
+.scroll-reveal {
+    will-change: transform, opacity;
+}
+
+
+/* ==========================================
+   6. SECTION SETTINGS
+========================================== */
+
+section {
+    scroll-margin-top: 100px;
+}
+
+
+/* ==========================================
+   7. BUTTON STYLES
+========================================== */
+
+button {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================
+   8. DARK MODE COLORS
+========================================== */
+
+html.dark .scroll-indicator {
+    background: rgba(15, 15, 15, 0.9);
+    color: #ffffff;
+}
+
+html:not(.dark) .scroll-indicator {
+    background: rgba(255, 255, 255, 0.95);
+    color: #111111;
+    border-color: #cccccc;
+}
+
+
+/* ==========================================
+   9. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .scroll-indicator {
+        right: 10px;
+        bottom: 10px;
+        padding: 9px 12px;
+        font-size: 10px;
+    }
+
+    html {
+        scroll-padding-top: 80px;
+    }
+
+    section {
+        scroll-margin-top: 80px;
+    }
+
 }

@@ -1,0 +1,95 @@
+<header id="main-header" class="sticky top-4 z-50 max-w-5xl mx-auto
+  bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md
+  border border-zinc-300 dark:border-zinc-800
+  rounded-2xl p-4 sm:px-8 shadow-lg">
+
+  <div class="flex flex-wrap items-center justify-between gap-4">
+
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-3 shrink-0">
+      <span id="header-dot"
+        class="w-3.5 h-3.5 rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.8)]">
+      </span>
+
+      <span id="brand-title"
+        class="font-extrabold tracking-tight text-xl text-zinc-900 dark:text-white">
+        JOHNREY PENDON
+      </span>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm
+      font-semibold text-zinc-600 dark:text-zinc-400">
+
+      <a href="#projects" class="hover:text-yellow-500 transition-colors">
+        Projects
+      </a>
+
+      <a href="#services" class="hover:text-yellow-500 transition-colors">
+        Services
+      </a>
+
+      <a href="#contact" class="hover:text-yellow-500 transition-colors">
+        Contact
+      </a>
+    </nav>
+
+    <!-- Functional buttons -->
+    <div class="flex items-center gap-2 shrink-0">
+
+      <button id="refresh-button" type="button">
+    ↻ Refresh
+     </button>
+
+      <button
+        id="Toggle"
+        type="button"
+        aria-label="Switch to light mode"
+        aria-pressed="true"
+        class="navbar-action">
+        ☀ Light
+      </button>
+
+    </div>
+
+  </div>
+</header>
+
+<style>
+  .navbar-action {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 100;
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border: 1px solid #eab308;
+    border-radius: 9999px;
+    background: #ffcc00;
+    color: #000;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .navbar-action:hover {
+    background: #eab308;
+    transform: translateY(-2px);
+  }
+
+  .navbar-action:focus-visible {
+    outline: 3px solid #facc15;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 480px) {
+    .navbar-action {
+      padding: 7px 10px;
+      font-size: 11px;
+    }
+  }
+</style>
