@@ -1,3 +1,24 @@
-@import "tailwindcss";
+/* Light Mode (when .dark is toggled off) */
+:root {
+  --bg-page: #f5f5f7;
+  --bg-card: #ffffff;
+  --text-primary: #0a0a0a;
+  --text-muted: #525252;
+  --border-color: rgba(0, 0, 0, 0.12);
+}
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark Mode (active by default) */
+html.dark {
+  --bg-page: #000000;
+  --bg-card: #0d0d0d;
+  --text-primary: #ffffff;
+  --text-muted: #a3a3a3;
+  --border-color: rgba(255, 255, 255, 0.12);
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}

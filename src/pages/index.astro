@@ -1,14 +1,366 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../sections/Hero.astro';
-import Project from '../sections/Project.astro';
-import About from '../sections/About.astro';
-import Contact from '../sections/Contact.astro';
 ---
 
-<BaseLayout >
-    <Hero />
-    <Project />
-    <About />
-    <Contact />
-</BaseLayout>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PENDON | ScrollTrigger Portfolio</title>
+
+    <!-- Tailwind CSS -->
+    <script is:inline src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Load saved theme -->
+    <script is:inline>
+        try {
+            const savedTheme = localStorage.getItem("theme");
+
+            if (savedTheme === "light") {
+                document.documentElement.classList.remove("dark");
+            } else if (savedTheme === "dark") {
+                document.documentElement.classList.add("dark");
+            }
+        } catch (error) {
+            console.warn("Theme preference unavailable.");
+        }
+    </script>
+
+    <!-- Custom Tailwind Components -->
+    <style is:inline type="text/tailwindcss">
+        @custom-variant dark (&:where(.dark, .dark *));
+
+        @layer components {
+            .btn-primary {
+                @apply inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-black text-white hover:bg-zinc-800 dark:bg-yellow-400 dark:text-black dark:hover:bg-yellow-300 font-bold text-sm tracking-wide shadow-md cursor-pointer transition-all duration-300;
+            }
+
+            .btn-accent {
+                @apply inline-flex items-center justify-center gap-2 bg-yellow-400 text-black border-2 border-black rounded-full px-5 py-2 font-bold text-sm shadow-md hover:bg-yellow-300 cursor-pointer transition-all duration-300;
+            }
+
+            .card-panel {
+                @apply bg-zinc-50 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-sm;
+            }
+
+            .form-input {
+                @apply w-full bg-zinc-100 dark:bg-zinc-800/80 text-zinc-900 dark:text-white border border-zinc-300 dark:border-zinc-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-yellow-400 dark:focus:border-yellow-400;
+            }
+
+            .pill-badge {
+                @apply inline-flex items-center gap-2 bg-yellow-400 text-black font-bold text-sm px-5 py-2 rounded-full shadow-md;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-zinc-100 text-zinc-900 dark:bg-black dark:text-white min-h-screen p-4 md:p-10 font-sans antialiased transition-colors duration-300">
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div class="fixed top-0 left-0 w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 z-50">
+        <div
+            id="scroll-progress-bar"
+            class="h-full bg-orange-500 w-full opacity-90"
+            style="clip-path: inset(0% 100% 0% 0%);"
+        ></div>
+    </div>
+
+    <!-- SCROLL INFORMATION -->
+    <div class="fixed bottom-4 right-4 z-50 bg-zinc-900/90 dark:bg-zinc-950/90 text-zinc-200 border border-zinc-700 rounded-full px-4 py-2 text-xs font-mono flex items-center gap-3 backdrop-blur-md shadow-xl">
+
+        <span class="inline-block w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+
+        <span>
+            Scroll:
+            <strong id="scroll-pct" class="text-yellow-400">0%</strong>
+        </span>
+
+        <span class="text-zinc-600">|</span>
+
+        <span>
+            Direction:
+            <strong id="scroll-dir" class="text-yellow-400">IDLE</strong>
+        </span>
+    </div>
+
+    <div class="max-w-5xl mx-auto space-y-12">
+
+        <!-- HEADER -->
+        <header class="sticky top-4 z-40 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border border-zinc-300 dark:border-zinc-800 rounded-2xl p-4 sm:px-8 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+
+            <div class="flex items-center gap-3">
+                <span
+                    id="header-dot"
+                    class="w-3.5 h-3.5 rounded-full bg-yellow-400 inline-block shadow-[0_0_8px_rgba(250,204,21,0.8)]"
+                ></span>
+
+                <h1 id="brand-title" class="font-extrabold tracking-tight text-xl text-zinc-900 dark:text-white">
+                    JOHNREY PENDON
+                </h1>
+            </div>
+
+            <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-semibold text-zinc-600 dark:text-zinc-400">
+                <a href="#projects" class="hover:text-yellow-500">Projects</a>
+                <a href="#services" class="hover:text-yellow-500">Services</a>
+                <a href="#contact" class="hover:text-yellow-500">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+
+                <button id="replayBtn" type="button" class="btn-accent !px-4 !py-1.5 !text-xs">
+                    ↻ Refresh
+                </button>
+
+                <button
+                    id="Toggle"
+                    type="button"
+                    class="btn-accent !px-4 !py-1.5 !text-xs"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="true"
+                >
+                    ☀️ Light
+                </button>
+
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero-section space-y-4 pt-6">
+
+            <div class="pill-badge">
+                <span class="text-black text-lg">✶</span>
+                <span>Johnrey V Pendon — @whoisrey</span>
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight">
+                Building
+                <span class="text-yellow-500">Digital</span>
+                Solutions.
+            </h2>
+
+            <p class="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base max-w-xl font-medium leading-relaxed">
+                Full-stack developer & systems analyst. Scroll down to trigger GSAP ScrollTrigger animations across works, capabilities, and contact touchpoints.
+            </p>
+
+            <a href="#projects" class="btn-primary">
+                Explore My Work →
+            </a>
+
+        </section>
+
+        <main class="space-y-10">
+
+            <!-- PROJECTS SECTION -->
+            <section id="projects" class="card-panel space-y-6">
+
+                <div class="space-y-3">
+                    <span class="text-xs font-black uppercase tracking-widest text-black/60 dark:text-yellow-400">
+                        01 / Works
+                    </span>
+
+                    <h2 class="text-3xl font-black tracking-tight">
+                        Featured Projects
+                    </h2>
+
+                    <p class="text-sm font-medium text-black/80 dark:text-zinc-300 leading-relaxed max-w-2xl">
+                        Personal portfolio, payroll management suite, corporate startup platforms, and compliance monitoring software designed for efficiency and scale.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+
+                    <article class="project-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl border border-zinc-200 dark:border-zinc-700/50 space-y-2">
+                        <span class="text-2xl">💻</span>
+                        <h3 class="font-bold text-base">Personal Portfolio</h3>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400">
+                            A personal website showcasing skills, projects, and professional experience.
+                        </p>
+                    </article>
+
+                    <article class="project-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl border border-zinc-200 dark:border-zinc-700/50 space-y-2">
+                        <span class="text-2xl">📊</span>
+                        <h3 class="font-bold text-base">Payroll Management System</h3>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400">
+                            Automated tax computation, employee leave tracking, and PDF payslip generation.
+                        </p>
+                    </article>
+
+                    <article class="project-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl border border-zinc-200 dark:border-zinc-700/50 space-y-2">
+                        <span class="text-2xl">🌐</span>
+                        <h3 class="font-bold text-base">Company Website</h3>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400">
+                            Professional company website with responsive design and modern interface.
+                        </p>
+                    </article>
+
+                    <article class="project-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl border border-zinc-200 dark:border-zinc-700/50 space-y-2">
+                        <span class="text-2xl">📋</span>
+                        <h3 class="font-bold text-base">Compliance Monitoring Tool</h3>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400">
+                            Real-time analytical dashboards, audit logging, and automated compliance alerts.
+                        </p>
+                    </article>
+
+                </div>
+
+                <div>
+                    <a href="#contact" class="btn-primary">
+                        View Projects →
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- SERVICES SECTION -->
+            <section id="services" class="card-panel space-y-6">
+
+                <div class="space-y-3">
+                    <span class="text-xs font-black uppercase tracking-widest text-black/60 dark:text-yellow-400">
+                        02 / Capabilities
+                    </span>
+
+                    <h2 class="text-3xl font-black tracking-tight">
+                        Core Services
+                    </h2>
+
+                    <p class="text-sm font-medium text-black/80 dark:text-zinc-300 leading-relaxed max-w-2xl">
+                        Comprehensive web development and software architecture capabilities designed to transform operational workflows.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">🌐</div>
+                        Website Creation
+                    </div>
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">⚙️</div>
+                        System Creation
+                    </div>
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">🤖</div>
+                        AI Automation
+                    </div>
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">🗄️</div>
+                        Database Management
+                    </div>
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">📈</div>
+                        Project Management
+                    </div>
+
+                    <div class="service-card p-4 bg-zinc-100 dark:bg-zinc-800/60 rounded-xl text-xs font-bold border border-zinc-200 dark:border-zinc-700/50 text-center">
+                        <div class="text-2xl mb-2">🔍</div>
+                        Systems Analysis
+                    </div>
+
+                </div>
+
+                <div>
+                    <a href="#contact" class="btn-primary">
+                        Explore Services →
+                    </a>
+                </div>
+
+            </section>
+
+            <!-- CONTACT SECTION -->
+            <section id="contact" class="card-panel space-y-5">
+
+                <div class="space-y-1">
+                    <span class="text-xs font-black uppercase tracking-widest text-black/60 dark:text-yellow-400">
+                        03 / Connect
+                    </span>
+
+                    <h2 class="text-3xl font-black tracking-tight">
+                        Let's build together!
+                    </h2>
+
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400">
+                        Have a project in mind? Send me a message.
+                    </p>
+                </div>
+
+                <form id="contact-form" class="space-y-4 text-left max-w-xl">
+
+                    <div>
+                        <label for="name" class="block text-sm font-semibold mb-2">
+                            Name
+                        </label>
+                        <input
+                            id="name"
+                            name="name"
+                            type="text"
+                            placeholder="Enter your name"
+                            required
+                            class="form-input"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-semibold mb-2">
+                            Email
+                        </label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="Enter your email"
+                            required
+                            class="form-input"
+                        />
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-semibold mb-2">
+                            Message
+                        </label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="4"
+                            placeholder="Write your message here..."
+                            required
+                            class="form-input"
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        Send Message →
+                    </button>
+
+                    <p id="form-status" class="text-sm text-yellow-500" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="pt-6 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-zinc-500 pb-12">
+
+            <p>© 2026 Johnrey Pendon (@whoisrey). All rights reserved.</p>
+
+            <p class="font-mono text-[10px] text-yellow-500">
+                GSAP + ScrollTrigger Active
+            </p>
+
+        </footer>
+
+    </div>
+
+    <!-- ASTRO SCRIPTS -->
+    <script>
+        
+        import "../scripts/animations.js";
+    </script>
+
+</body>
+</html>
