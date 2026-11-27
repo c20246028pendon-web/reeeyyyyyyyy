@@ -1,14 +1,11 @@
-
 <section id="contact" class="section animate-section">
-
     <div class="section-heading">
         <p class="section-label">GET IN TOUCH</p>
         <h2>Let's Build Together!</h2>
         <p>Have a project in mind? Let's work together.</p>
     </div>
 
-    <form class="contact-form" action="#" method="POST">
-
+    <form action='/api/contact"' class="contact-form" action="#" method="POST">
         <div class="form-group">
             <label for="name">Your Name</label>
             <input
@@ -40,10 +37,29 @@
                 required
             ></textarea>
         </div>
-
+        <div class="honeypot" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input
+                id="website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+            />
+        </div>
         <button type="submit" class="primary-button">
-            Send Message →
+            Send Message → submit
         </button>
-
     </form>
 </section>
+
+<style>
+    .honeypot {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+</style>

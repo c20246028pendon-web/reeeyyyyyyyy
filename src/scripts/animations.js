@@ -126,7 +126,7 @@ function initAnimations() {
         },
       });
  
-      const inner = `${secId} .btn-primary, ${secId} input, ${secId} textarea`;
+      const inner = `${secId} .btn-primary:not([type="submit"]), ${secId} input, ${secId} textarea`;
       if (document.querySelector(inner)) {
         gsap.from(inner, {
           opacity: 0,

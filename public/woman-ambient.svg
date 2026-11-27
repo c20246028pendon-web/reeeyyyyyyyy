@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100" fill="none">
+  <defs>
+    <linearGradient id="hair" x1="280" y1="180" x2="700" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172638"/>
+      <stop offset=".48" stop-color="#080F1A"/>
+      <stop offset="1" stop-color="#03070D"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="264" y1="328" x2="494" y2="622" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9B59C"/>
+      <stop offset=".44" stop-color="#A66D69"/>
+      <stop offset="1" stop-color="#543E4A"/>
+    </linearGradient>
+    <linearGradient id="neck" x1="364" y1="577" x2="503" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A36D6B"/>
+      <stop offset="1" stop-color="#332D3A"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="251" y1="764" x2="626" y2="1077" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A3945"/>
+      <stop offset=".5" stop-color="#101A29"/>
+      <stop offset="1" stop-color="#080E18"/>
+    </linearGradient>
+    <radialGradient id="tealLight" cx="0" cy="0" r="1" gradientTransform="matrix(0 325 -245 0 182 460)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28C8B2" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#28C8B2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmLight" cx="0" cy="0" r="1" gradientTransform="matrix(0 270 -170 0 590 250)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F39A69" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F39A69" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="182" cy="460" rx="245" ry="325" fill="url(#tealLight)" filter="url(#soft)"/>
+  <ellipse cx="590" cy="250" rx="170" ry="270" fill="url(#warmLight)" filter="url(#soft)"/>
+
+  <path
+    d="M465 183c-130-15-236 60-270 185-31 114 8 212 14 300 7 110-71 223-153 314 119-15 204-39 277-90 124 48 259 54 389 18-68-100-86-187-65-291 24-118 42-213-5-319-38-85-103-130-187-117Z"
+    fill="url(#hair)"
+  />
+  <path
+    d="M454 251c-83-24-150 18-169 91-12 45-22 67-46 93-14 15-8 29 13 35 13 4 22 8 25 17 2 9-10 18-18 25-8 8-3 19 10 23 10 3 16 11 15 21-4 44 14 82 48 106 26 19 59 29 93 23 46-8 78-35 104-78 24-40 30-88 30-140 0-98-28-194-105-216Z"
+    fill="url(#skin)"
+  />
+  <path d="M369 617c8 48-8 92-41 133l143 79 82-87c-51-23-80-64-79-133l-105 8Z" fill="url(#neck)"/>
+  <path
+    d="M317 751c-75 22-127 69-158 151l-43 133h524l-22-132c-17-87-63-140-150-166-55 44-103 49-151 14Z"
+    fill="url(#coat)"
+  />
+
+  <path
+    d="M493 270c-62-73-172-64-230 9-35 45-51 108-48 168 39-39 63-78 74-127 38 29 90 43 152 33 16 47 17 109 1 173-14 55-45 102-94 133 102-11 184-72 211-166 34-119 9-192-66-223Z"
+    fill="#08111D"
+  />
+  <path d="M365 400c21-15 42-16 62-4" stroke="#573B43" stroke-width="8" stroke-linecap="round"/>
+  <path d="M372 416c12-7 25-7 37-1" stroke="#11141C" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="392" cy="417" r="3.5" fill="#10131A"/>
+  <path d="M305 461c13 3 24 2 34-3" stroke="#75474A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M307 486c11 7 24 7 36 1" stroke="#7D454B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M408 448c-5 25-8 42-7 54 1 8 8 12 20 11" stroke="#754A4D" stroke-width="4" stroke-linecap="round"/>
+  <path d="M346 545c19 10 39 9 58-3" stroke="#49353E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M466 430c23 13 27 38 13 54-10 11-27 13-38 3" stroke="#754E50" stroke-width="5"/>
+
+  <path d="M260 332c30-80 94-124 172-118-60 18-93 61-111 121-14 47-31 86-69 118 4-43 1-81 8-121Z" fill="#172333"/>
+  <path d="M260 332c30-80 94-124 172-118" stroke="#456070" stroke-opacity=".5" stroke-width="5"/>
+  <path d="M242 470c-14 128 9 232-44 333" stroke="#2B4C59" stroke-opacity=".65" stroke-width="12" stroke-linecap="round"/>
+  <path d="M544 304c71 105 85 245 37 373" stroke="#314250" stroke-opacity=".56" stroke-width="8" stroke-linecap="round"/>
+  <path d="M342 780c65 31 130 34 195 7" stroke="#477079" stroke-opacity=".42" stroke-width="5"/>
+
+  <circle cx="170" cy="365" r="11" fill="#A4F5D0" fill-opacity=".72"/>
+  <circle cx="126" cy="515" r="6" fill="#C5F8DA" fill-opacity=".6"/>
+  <circle cx="617" cy="407" r="5" fill="#F6C39C" fill-opacity=".65"/>
+</svg>
